@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Adam Dailey</title>
+<script>
+  try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<style>
+  :root { --fg: #1f2328; --muted: #59636e; --link: #0969da; --bg: #ffffff; --rule: #d1d9e0; color-scheme: light; }
+  :root[data-theme="dark"] { --fg: #e6edf3; --muted: #9198a1; --link: #4493f8; --bg: #0d1117; --rule: #3d444d; color-scheme: dark; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --fg: #e6edf3; --muted: #9198a1; --link: #4493f8; --bg: #0d1117; --rule: #3d444d; color-scheme: dark; }
+  }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 40rem; margin: 0 auto; padding: 4rem 1.5rem; }
+  header { display: flex; justify-content: space-between; align-items: center; margin: 0 0 2.5rem; }
+  .who { display: flex; align-items: center; gap: 1rem; }
+  .who img { width: 64px; height: 64px; border-radius: 50%; }
+  h1 { font-size: 1.75rem; margin: 0; }
+  #theme { font: inherit; font-size: 0.85rem; color: var(--muted); background: none; cursor: pointer;
+           border: 1px solid var(--rule); border-radius: 6px; padding: 0.2rem 0.6rem; }
+  #theme:hover { color: var(--fg); }
+  h2 { font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;
+       color: var(--muted); margin: 2.5rem 0 0.75rem; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { padding: 0.5rem 0; border-top: 1px solid var(--rule); }
+  li:last-child { border-bottom: 1px solid var(--rule); }
+  a { color: var(--link); text-decoration: none; font-weight: 600; }
+  a:hover { text-decoration: underline; }
+  span { display: block; color: var(--muted); }
+  footer { margin-top: 3rem; font-size: 0.9rem; }
+  footer a { font-weight: normal; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="who">
+      <img src="avatar.png" alt="" width="64" height="64">
+      <h1>Adam Dailey</h1>
+    </div>
+    <button id="theme" type="button"></button>
+  </header>
+
+  <h2>Projects</h2>
+  <ul>
+    <li><a href="https://github.com/ajdailey/qcaret">QCaret</a>
+      <span>Cross-platform programmer's text editor with multi-caret editing.</span></li>
+    <li><a href="https://github.com/ajdailey/qlogg">QLogg</a>
+      <span>Viewer for large and growing log files.</span></li>
+    <li><a href="https://github.com/ajdailey/qconvoy">QConvoy</a>
+      <span>Exactly-once, authenticated file transfer between two hosts.</span></li>
+  </ul>
+
+  <h2>Install</h2>
+  <ul>
+    <li><a href="https://github.com/ajdailey/packages">apt and dnf</a>
+      <span>Signed package repository for Debian, Ubuntu, Fedora and RHEL.</span></li>
+    <li><a href="https://github.com/ajdailey/homebrew-tap">Homebrew</a>
+      <span>Tap for macOS: <code>brew install --cask ajdailey/tap/&lt;app&gt;</code></span></li>
+  </ul>
+
+  <footer><a href="https://github.com/ajdailey">github.com/ajdailey</a></footer>
+</main>
+<script>
+  (function () {
+    var root = document.documentElement, button = document.getElementById("theme");
+    var os = window.matchMedia("(prefers-color-scheme: dark)");
+    function current() { return root.dataset.theme || (os.matches ? "dark" : "light"); }
+    function label() { button.textContent = current() === "dark" ? "Light" : "Dark"; }
+    button.addEventListener("click", function () {
+      var next = current() === "dark" ? "light" : "dark";
+      root.dataset.theme = next;
+      try { localStorage.setItem("theme", next); } catch (e) {}
+      label();
+    });
+    os.addEventListener("change", label);
+    label();
+  })();
+</script>
+</body>
+</html>
